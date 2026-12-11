@@ -98,6 +98,28 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .nomcard .v{font-size:13px;color:var(--blue);font-weight:700}
 
 .quiz{display:grid;gap:14px}
+.recog{display:grid;gap:12px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.rcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px 14px;display:grid;justify-items:center;text-align:center;gap:6px;align-content:start}
+.rcard .rph{width:92px;height:92px;border-radius:50%;border:2px dashed #9fb6d6;background:repeating-linear-gradient(135deg,#eef3fa 0 8px,#e2eaf5 8px 16px);color:#6f88ad;display:grid;place-items:center;align-content:center;gap:0;margin-bottom:4px}
+.rcard .rph svg{width:36px;height:36px}.rcard .rph small{font-size:11px;font-weight:700}
+.rcard img.rph{border:3px solid var(--gold);object-fit:cover;padding:0}
+.rcard b{font-family:var(--display);color:var(--navy);font-size:16px}
+.rcard .rjob{font-size:13px;color:var(--muted)}
+.rcard .rval{font-size:12px;font-weight:700;color:var(--navy);background:var(--gold-soft);border-radius:99px;padding:2px 10px}
+.rcard p{font-size:14px;line-height:1.45}
+.joingrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.join{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.join .jic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+.join .jic svg{width:26px;height:26px}
+.join h4{font-size:18px}
+.join p{font-size:14.5px;color:var(--muted)}
+.join .go{justify-self:start}
+.join form{display:grid;gap:8px}
+.join input[type=text]{flex:none;width:100%}
+.join .fine{font-size:12.5px;color:var(--muted)}
+.join.sent{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+
 .qz{display:grid;gap:8px}
 .qz .qt{font-weight:700}
 .opt.right{background:var(--good);border-color:var(--good);color:#fff}
@@ -533,11 +555,16 @@ textarea{width:100%;min-height:70px;resize:vertical}
           <div class="bd"><h4 id="np-name"></h4><div class="v" id="np-val"></div><p id="np-why"></p></div>
         </div>
       </div>
-      <div class="card" style="background:#fff">
-        <span class="label">This quarter's recognition</span>
-        <div><b style="font-family:var(--display);color:var(--navy)"><span class="ph">Name</span></b>, <span class="ph">Job title</span><br><span class="sub"><span class="ph">Value</span>. <span class="ph">One line on what they did.</span></span></div>
-        <div><b style="font-family:var(--display);color:var(--navy)"><span class="ph">Name</span></b>, <span class="ph">Job title</span><br><span class="sub"><span class="ph">Value</span>. <span class="ph">One line on what they did.</span></span></div>
-        <div><b style="font-family:var(--display);color:var(--navy)"><span class="ph">Name</span></b>, <span class="ph">Job title</span><br><span class="sub"><span class="ph">Value</span>. <span class="ph">One line on what they did.</span></span></div>
+      <div class="recog">
+        <span class="label">Living our values · this month's team members</span>
+        <div class="rgrid">
+          <div class="rcard"><span class="rph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><small>Photo</small></span>
+            <b class="ph">Name</b><span class="rjob"><span class="ph">Job title, site</span></span><span class="rval ph">Value</span><p><span class="ph">One or two lines on what they did.</span></p></div>
+          <div class="rcard"><span class="rph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><small>Photo</small></span>
+            <b class="ph">Name</b><span class="rjob"><span class="ph">Job title, site</span></span><span class="rval ph">Value</span><p><span class="ph">One or two lines on what they did.</span></p></div>
+          <div class="rcard"><span class="rph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><small>Photo</small></span>
+            <b class="ph">Name</b><span class="rjob"><span class="ph">Job title, site</span></span><span class="rval ph">Value</span><p><span class="ph">One or two lines on what they did.</span></p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -652,6 +679,42 @@ textarea{width:100%;min-height:70px;resize:vertical}
           <div class="row"><button class="go" id="safety-send">Send to the JHSC</button></div>
           <div class="ok" id="safety-ok" hidden>Sent to the JHSC. They review it at the next meeting.</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad block ask" id="get-involved">
+    <span class="label">Get involved</span>
+    <h3>Want to join a committee?</h3>
+    <p class="sub">Tap a button, add your name and how to reach you, and the committee will get in touch. Everyone is welcome, from the office, the warehouse, the shop and the road.</p>
+    <div class="joingrid">
+      <div class="join" data-join="social">
+        <span class="jic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5"/><path d="M14 14.3c.8-.5 1.6-.8 2.5-.8 2.2 0 3.8 1.5 4.5 4.5"/></svg></span>
+        <h4>RR Social Committee</h4>
+        <p>Help plan the potlucks, contests, holiday events and get-togethers that bring our sites together.</p>
+        <button class="go" type="button" data-open>I'm interested</button>
+        <form hidden novalidate>
+          <input type="text" name="name" maxlength="80" placeholder="Your name" aria-label="Your name" autocomplete="name">
+          <input type="text" name="team" maxlength="80" placeholder="Your team and site" aria-label="Your team and site">
+          <input type="text" name="contact" maxlength="100" placeholder="Phone or email to reach you" aria-label="Phone or email to reach you">
+          <button class="go" type="submit">Send</button>
+          <span class="fine">This goes straight to the Social Committee by email.</span>
+        </form>
+        <div class="ok" hidden></div>
+      </div>
+      <div class="join" data-join="jhsc">
+        <span class="jic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <h4>Joint Health &amp; Safety Committee (JHSC)</h4>
+        <p>Be a voice for safety on your floor. Join inspections and meetings, and help make sure everyone gets home safe.</p>
+        <button class="go" type="button" data-open>I'm interested</button>
+        <form hidden novalidate>
+          <input type="text" name="name" maxlength="80" placeholder="Your name" aria-label="Your name" autocomplete="name">
+          <input type="text" name="team" maxlength="80" placeholder="Your team and site" aria-label="Your team and site">
+          <input type="text" name="contact" maxlength="100" placeholder="Phone or email to reach you" aria-label="Phone or email to reach you">
+          <button class="go" type="submit">Send</button>
+          <span class="fine">This goes straight to the JHSC by email.</span>
+        </form>
+        <div class="ok" hidden></div>
       </div>
     </div>
   </section>
@@ -1035,6 +1098,25 @@ textarea{width:100%;min-height:70px;resize:vertical}
     this.disabled=true; var btn=this;
     addTo("notes",{kind:"Safety",topic:"Near miss or hazard",site:me.site||"",text:t,at:Date.now()}).then(function(ok){
       btn.disabled=false; if(ok||!db){$("safety-ok").hidden=false;$("safety-detail").value="";}
+    });
+  });
+  // Committee sign-ups: sent to the Google Sheet, which emails the committee.
+  document.querySelectorAll("[data-join]").forEach(function(box){
+    var key=box.dataset.join, f=box.querySelector("form"), ok=box.querySelector(".ok"), open=box.querySelector("[data-open]");
+    var done=function(){box.classList.add("sent");open.hidden=true;f.hidden=true;ok.hidden=false;
+      ok.textContent="Sent ✓ The "+(key==="jhsc"?"JHSC":"Social Committee")+" will reach out to you.";};
+    try{if(localStorage.getItem("rr-nl-join-"+key)===ISSUE)done();}catch(e){}
+    open.addEventListener("click",function(){f.hidden=false;open.hidden=true;f.elements.name.focus();});
+    f.addEventListener("submit",function(ev){ev.preventDefault();
+      var name=f.elements.name.value.trim(), team=f.elements.team.value.trim(), contact=f.elements.contact.value.trim();
+      if(!name){f.elements.name.placeholder="Add your name first";f.elements.name.focus();return;}
+      if(!contact){f.elements.contact.placeholder="Add a phone or email first";f.elements.contact.focus();return;}
+      var btn=f.querySelector("button"); btn.disabled=true;
+      (sheet?post({type:"join",committee:key,name:name,team:team,contact:contact}):Promise.resolve(true)).then(function(sent){
+        if(!sent){btn.disabled=false;ok.hidden=false;ok.textContent="Couldn't send. Check your connection and try again.";return;}
+        try{localStorage.setItem("rr-nl-join-"+key,ISSUE);}catch(e){}
+        done();
+      });
     });
   });
   $("nom-send").addEventListener("click",function(){

@@ -11,8 +11,16 @@
  *   Draw             - names and ticket counts only. Not linked to Answers.
  *   Written answers  - time-sink and safety notes. No names.
  *   Nominations      - peer nominations (the nominee's name, not the sender's).
+ *   Committee sign-ups - people who tapped "I'm interested" for a committee.
+ *                      Each one is also emailed to that committee (addresses below).
  *   Winners          - filled by the "Newsletter > Pick 5 winners" menu.
  */
+
+// Committee inboxes. Sign-ups are only ever emailed to these two addresses.
+var COMMITTEES = {
+  social: { name: 'RR Social Committee', email: 'socialcommitte@rollsright.ca' },
+  jhsc:   { name: 'Joint Health & Safety Committee (JHSC)', email: 'safetycommittee@rollsright.ca' }
+};
 
 var FIXED = ['Issue', 'Phone', 'Updated'];
 var MULTI = ' | ';   // several picks in one answer are joined with this
@@ -86,6 +94,22 @@ function doPost(e) {
       var m = b.data || {};
       tab_('Nominations', ['Issue', 'Date', 'Value', 'Nominee', 'Why'])
         .appendRow([issue, today, clean_(m.value, 60), clean_(m.nominee, 80), clean_(m.why, 600)]);
+    } else if (b.type === 'join') {
+      var c = COMMITTEES[b.committee];
+      if (!c) return out_('unknown committee');
+      var who = clean_(b.name, 80), team = clean_(b.team, 80), contact = clean_(b.contact, 100);
+      if (!who || !contact) return out_('missing name');
+      tab_('Committee sign-ups', ['Issue', 'Date', 'Committee', 'Name', 'Team and site', 'Phone or email'])
+        .appendRow([issue, today, c.name, who, team, contact]);
+      var plain = function (v) { return String(v).replace(/^'/, ''); };
+      var opts = { name: 'Rolls-Right Newsletter' };
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(plain(contact))) opts.replyTo = plain(contact);
+      MailApp.sendEmail(c.email, 'New ' + c.name + ' sign-up: ' + plain(who),
+        'Someone signed up through the staff newsletter (' + issue + ').\n\n' +
+        'Name: ' + plain(who) + '\n' +
+        'Team and site: ' + (plain(team) || '(not given)') + '\n' +
+        'Phone or email: ' + plain(contact) + '\n\n' +
+        'Please reach out to them. All sign-ups are also listed in the "Committee sign-ups" tab of the newsletter sheet.', opts);
     }
     return out_('ok');
   } finally {
@@ -118,6 +142,14 @@ function doGet(e) {
 
 function out_(msg) {
   return ContentService.createTextOutput(msg);
+}
+
+// Run this once from the editor after updating the script: it asks Google for
+// permission to send email, and sends a test only to you (the sheet owner).
+function testEmail() {
+  var me = Session.getEffectiveUser().getEmail();
+  MailApp.sendEmail(me, 'Newsletter test: email works',
+    'Committee sign-ups will be emailed to:\n' + COMMITTEES.social.email + '\n' + COMMITTEES.jhsc.email);
 }
 
 // ---- for HR: menu in the spreadsheet ----
