@@ -146,6 +146,29 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .wvm-t b{font-size:27px;font-weight:800;font-style:italic;text-transform:uppercase;background:linear-gradient(transparent 55%,#cfe4f7 55%);padding:0 4px}
 .wvm-col p{color:var(--navy);font-size:14.5px;line-height:1.45}
 @media (max-width:480px){.wvm-cols{grid-template-columns:1fr}}
+
+/* Carlton's message */
+.ceo{display:grid;gap:14px}
+.ceo-head{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.ceo-head h3{font-size:24px;margin-top:4px}
+.ceo-body{display:grid;gap:10px;color:var(--ink)}
+.ceo-body p{margin:0}
+.sig{font-family:var(--script);font-size:28px;color:var(--blue);line-height:1.1;display:grid}
+.sig small{font-family:var(--body);font-size:13px;color:var(--muted)}
+.slot.ceo-photo{aspect-ratio:1;border-radius:50%;padding:6px}
+.slot.ceo-photo figcaption b{display:none}
+/* photo slots: dashed frames waiting for photos */
+.slot{margin:0;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;aspect-ratio:4/3;border:2px dashed #9cc2e6;border-radius:12px;background:repeating-linear-gradient(135deg,#eef5fc 0 12px,#e5f0fa 12px 24px);color:#4f7fae;padding:10px}
+.slot svg{width:30px;height:30px}
+.slot figcaption{font-size:12.5px;line-height:1.3;display:grid}
+.slot figcaption b{font-family:var(--display);font-size:13px;color:var(--navy)}
+.slot img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.story50 .story h3{font-size:24px;margin:6px 0 4px}
+.story50 .when{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.04em}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 28px}
+.pgrid .wide{grid-column:1 / -1;aspect-ratio:16/9}
+.tag-s{display:inline-block;background:var(--gold-soft);color:var(--navy);font-weight:700;font-size:12px;border-radius:99px;padding:1px 8px;margin-right:4px;vertical-align:1px}
+@media (max-width:480px){.pgrid{padding:0 18px;gap:8px}.ceo-head{grid-template-columns:80px 1fr}}
 .ph{color:#1d2433;background:#fff3a6;box-shadow:0 0 0 2px #fff3a6;border-radius:3px;outline:1px dashed #c99a1c;outline-offset:2px}
 
 .valrow{display:grid;gap:12px}
@@ -222,7 +245,41 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
   <section class="pad intro">
     <h2>Welcome to our <span class="script">January</span> edition</h2>
-    <p><span class="ph">Happy New Year! A short welcome message for 2027 goes here.</span> Each answer below takes one tap and earns you a ticket in this quarter's draw. Add your name at the bottom to enter.</p>
+    <p>Each answer below takes one tap and earns you a ticket in this quarter's draw. Add your name at the bottom to enter.</p>
+  </section>
+
+  <section class="pad block ceo">
+    <div class="ceo-head">
+      <figure class="slot ceo-photo" data-slot="C"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo C</b>Carlton headshot</figcaption></figure>
+      <div><span class="label">A message from Carlton <span class="tag">sample text</span></span><h3>New year, new goals</h3></div>
+    </div>
+    <div class="ceo-body">
+      <p>Happy New Year, everyone.</p>
+      <p>2026 was a year none of us will forget. We turned 50, we celebrated together at the AGM, and we locked in the four values that describe who we are: Own the Load, Performance Is the Path, Help Each Other, and Respect at Every Level. None of that happens without the people on our docks, in our trucks, and behind our desks.</p>
+      <p>For 2027, I'm asking each of us to set one goal that makes your own work better: a process you want to simplify, a skill you want to learn, or a customer you want to wow. Share it with your manager. Small improvements, made by all of us, are how we build the next 50 years.</p>
+      <p>Thank you for everything you did in 2026. Let's make 2027 even better.</p>
+      <p class="sig">Carlton Ee<small>CEO, Rolls-Right Industries</small></p>
+    </div>
+  </section>
+
+  <section class="block story50">
+    <div class="pad story">
+      <span class="label">Featured story &middot; 2026 in review</span>
+      <h3>50 years of Rolls-Right: our anniversary celebration and AGM</h3>
+      <p class="when">Saturday, November 28, 2026</p>
+    </div>
+    <div class="pgrid">
+      <figure class="slot wide" data-slot="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 1</b>Wide shot of the room or the team</figcaption></figure>
+      <figure class="slot " data-slot="2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 2</b>Carlton at the AGM</figcaption></figure>
+      <figure class="slot " data-slot="3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 3</b>Award or recognition moment</figcaption></figure>
+      <figure class="slot " data-slot="4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 4</b>Team photo</figcaption></figure>
+      <figure class="slot " data-slot="5"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 5</b>Cake, decor or a fun moment</figcaption></figure>
+    </div>
+    <div class="pad story" style="padding-top:18px">
+      <p><span class="tag-s">Sample text</span> Rolls-Right started in 1976 with a promise to deliver when it matters. On November 28 we marked fifty years of keeping that promise, with team members from our terminals, their families, and friends of the company together under one roof.</p>
+      <p>At the AGM, Carlton looked back on how far we've come and shared where we're heading next. We recognised the people who keep Rolls-Right moving, presented our four values, and raised a glass to the next fifty years.</p>
+      <p>Thank you to everyone who came out, and to the organising team who made the evening one to remember.</p>
+    </div>
   </section>
 
   <section class="pad block">
@@ -327,14 +384,6 @@ textarea{width:100%;min-height:70px;resize:vertical}
         </div>
         <div class="results" data-for="timesink" hidden></div>
       </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="pad story">
-      <span class="label">Featured story</span>
-      <h3 style="font-size:22px;margin:6px 0 10px"><span class="ph">Looking back: our AGM and 50th celebration</span></h3>
-      <p><span class="ph">Two or three sentences on the November 28 AGM and 50th anniversary celebration. Send a photo and it goes above this story.</span></p>
     </div>
   </section>
 
