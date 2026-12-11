@@ -18,7 +18,7 @@
 
 // Committee inboxes. Sign-ups are only ever emailed to these two addresses.
 var COMMITTEES = {
-  social: { name: 'RR Social Committee', email: 'socialcommitte@rollsright.ca' },
+  social: { name: 'RR Social Committee', email: 'socialcommittee@rollsright.ca' },
   jhsc:   { name: 'Joint Health & Safety Committee (JHSC)', email: 'safetycommittee@rollsright.ca' }
 };
 
