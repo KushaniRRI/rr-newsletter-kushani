@@ -772,6 +772,22 @@ textarea{width:100%;min-height:70px;resize:vertical}
   function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(me));}catch(e){}}
   function preview(){db=null;setSave("saved on this device");notice(PREVIEW);render();}
 
+  // ---------- Google Sheet collection (works for everyone, no sign-in) ----------
+  // Paste the Web app URL from the Google Sheet's Apps Script deployment here.
+  var SHEET_URL="";
+  var ISSUE="2027-01";   // change for each new issue, e.g. "2027-04"
+  var sheet=!!SHEET_URL, agg=null;
+  function devId(k){var v="";try{v=localStorage.getItem(k)||"";}catch(e){}
+    if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem(k,v);}catch(e){}}return v;}
+  var AID=devId("rr-nl-answers-id"), DID=devId("rr-nl-draw-id");  // two unlinked ids: answers never carry a name
+  function post(o){o.issue=ISSUE;
+    return fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),keepalive:true})
+      .then(function(){return true;},function(){return false;});}
+  function loadAgg(){
+    return fetch(SHEET_URL+"?issue="+encodeURIComponent(ISSUE)+"&exclude="+encodeURIComponent(AID))
+      .then(function(r){return r.json();}).then(function(j){if(j&&j.counts){agg=j;render();}}).catch(function(){});}
+  function anyAnswer(){return KEYS.some(answered);}
+
   function options(q){return [].map.call(document.querySelectorAll('[data-q="'+q+'"] .opt'),label);}
   function label(b){var s=b.querySelector("b");return (s?s.textContent:b.getAttribute("aria-label")||b.textContent).trim();}
   function answered(k){
@@ -796,6 +812,17 @@ textarea{width:100%;min-height:70px;resize:vertical}
   }
   function save(){
     me.tickets=tickets(); me.updated=Date.now();
+    if(sheet){
+      saveLocal(); setSave("saving");
+      clearTimeout(saveT);
+      saveT=setTimeout(function(){
+        var body=stripName(JSON.parse(JSON.stringify(me))), name=(me.drawName||"").trim();
+        var jobs=[post({type:"answers",id:AID,data:body})];
+        if(name)jobs.push(post({type:"draw",id:DID,name:name,tickets:me.tickets}));
+        Promise.all(jobs).then(function(r){setSave(r.every(Boolean)?"saved":"not saved, check your connection");});
+      },700);
+      return;
+    }
     if(!db||!uid||!writable){saveLocal();setSave("saved on this device");return;}
     setSave("saving");
     clearTimeout(saveT);
@@ -814,6 +841,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   }
   // Notes and nominations live in the viewer's own HR-only record; one write at a time through the queue.
   function addTo(coll,data){
+    if(sheet)return post({type:coll==="notes"?"note":"nom",data:data});
     if(!db||!writable)return Promise.resolve(false);
     (coll==="notes"?priv.notes:priv.noms).push(data);
     var body={tickets:tickets(),updated:Date.now()};
@@ -858,6 +886,15 @@ textarea{width:100%;min-height:70px;resize:vertical}
   function votes(){var list=Object.keys(all).filter(function(k){return k!==uid;}).map(function(k){return all[k];});list.push(me);return list;}
   function count(field,opts){
     var d={};opts.forEach(function(o){d[o]=0;});
+    if(agg){
+      var c=agg.counts[field]||{};
+      Object.keys(c).forEach(function(k){var lab=field==="pulse"?PULSE[+k-1]:k;if(lab in d)d[lab]+=c[k];});
+      var x=me[field];
+      if(Array.isArray(x))x.forEach(function(y){if(y in d)d[y]++;});
+      else if(field==="pulse"&&x)d[PULSE[x-1]]++;
+      else if(x in d)d[x]++;
+      return d;
+    }
     votes().forEach(function(v){
       var x=v[field];
       if(Array.isArray(x))x.forEach(function(y){if(y in d)d[y]++;});
@@ -869,8 +906,8 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
   // ---------- team view render ----------
   function renderTeam(){
-    var n=votes().length;
-    var cap=db&&uid?"How the team answered so far · "+n+" "+(n===1?"person":"people"):"Your pick · team totals show here once the page goes live";
+    var n=agg?agg.n+(anyAnswer()?1:0):votes().length;
+    var cap=(db&&uid)||agg?"How the team answered so far · "+n+" "+(n===1?"person":"people"):"Your pick · team totals show here once the page goes live";
     document.querySelectorAll(".results[data-for]").forEach(function(el){
       var k=el.dataset.for;
       if(!answered(k)){el.hidden=true;return;}
@@ -1126,6 +1163,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   render();
 
   // ---------- connect to the shared store ----------
+  if(sheet){setSave(anyAnswer()?"saved":"");loadAgg();setInterval(function(){if(!document.hidden)loadAgg();},60000);return;}
   if(!window.claude||!window.claude.use){preview();return;}
   Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
     db=r[0]; var user=r[1];

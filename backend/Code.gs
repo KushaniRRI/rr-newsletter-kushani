@@ -1,0 +1,153 @@
+/**
+ * Rolls-Right newsletter: collects answers into this Google Sheet.
+ *
+ * Paste this whole file into Extensions > Apps Script, then
+ * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ * Copy the Web app URL into the newsletter.
+ *
+ * Tabs it creates (one row per phone / entry, every issue in the same sheet):
+ *   Answers          - tap answers. No names.
+ *   Draw             - names and ticket counts only. Not linked to Answers.
+ *   Written answers  - time-sink and safety notes. No names.
+ *   Nominations      - peer nominations (the nominee's name, not the sender's).
+ *   Winners          - filled by the "Newsletter > Pick 5 winners" menu.
+ */
+
+var ANSWER_FIELDS = ['value', 'pulse', 'site', 'timesink', 'rsvp', 'diet', 'potluck', 'xmas', 'safety', 'rate', 'quiz', 'nominated'];
+var COUNT_FIELDS = ['value', 'pulse', 'timesink', 'rsvp', 'diet', 'potluck', 'xmas', 'rate'];
+
+function tab_(name, headers) {
+  var ss = SpreadsheetApp.getActive();
+  var s = ss.getSheetByName(name);
+  if (!s) {
+    s = ss.insertSheet(name);
+    s.appendRow(headers);
+    s.setFrozenRows(1);
+    s.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+  }
+  return s;
+}
+
+// Plain text only, trimmed, and never treated as a spreadsheet formula.
+function clean_(v, max) {
+  if (v === null || v === undefined) return '';
+  if (Array.isArray(v)) v = v.join(', ');
+  v = String(v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 300);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+function upsert_(sheet, issue, key, row) {
+  var last = sheet.getLastRow();
+  if (last > 1) {
+    var ids = sheet.getRange(2, 1, last - 1, 2).getValues();
+    for (var i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]) === issue && String(ids[i][1]) === key) {
+        sheet.getRange(i + 2, 1, 1, row.length).setValues([row]);
+        return;
+      }
+    }
+  }
+  sheet.appendRow(row);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var b = JSON.parse(e.postData.contents || '{}');
+    var issue = clean_(b.issue, 20);
+    var now = new Date();
+    var today = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    if (!issue) return out_('missing issue');
+
+    if (b.type === 'answers') {
+      var d = b.data || {};
+      var row = [issue, clean_(b.id, 40), now];
+      ANSWER_FIELDS.forEach(function (f) {
+        var v = d[f];
+        if (f === 'quiz') v = v && v.done ? (v.score || 0) + ' of 3' : '';
+        row.push(clean_(v, 120));
+      });
+      upsert_(tab_('Answers', ['Issue', 'Phone', 'Updated'].concat(ANSWER_FIELDS)), issue, row[1], row);
+    } else if (b.type === 'draw') {
+      var t = Math.max(0, Math.min(10, parseInt(b.tickets, 10) || 0));
+      upsert_(tab_('Draw', ['Issue', 'Entry', 'Date', 'Name', 'Tickets']), issue, clean_(b.id, 40),
+        [issue, clean_(b.id, 40), today, clean_(b.name, 80), t]);
+    } else if (b.type === 'note') {
+      var n = b.data || {};
+      tab_('Written answers', ['Issue', 'Date', 'Kind', 'Topic', 'Site', 'Text'])
+        .appendRow([issue, today, clean_(n.kind, 40), clean_(n.topic, 120), clean_(n.site, 60), clean_(n.text, 1000)]);
+    } else if (b.type === 'nom') {
+      var m = b.data || {};
+      tab_('Nominations', ['Issue', 'Date', 'Value', 'Nominee', 'Why'])
+        .appendRow([issue, today, clean_(m.value, 60), clean_(m.nominee, 80), clean_(m.why, 600)]);
+    }
+    return out_('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Team totals for the bars in the newsletter (counts only, never names).
+function doGet(e) {
+  var issue = String((e.parameter || {}).issue || '');
+  var exclude = String((e.parameter || {}).exclude || '');
+  var res = { n: 0, counts: {} };
+  COUNT_FIELDS.forEach(function (f) { res.counts[f] = {}; });
+  var s = SpreadsheetApp.getActive().getSheetByName('Answers');
+  if (s && s.getLastRow() > 1) {
+    var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
+    var rows = s.getRange(2, 1, s.getLastRow() - 1, head.length).getValues();
+    rows.forEach(function (r) {
+      if (String(r[0]) !== issue || String(r[1]) === exclude) return;
+      res.n++;
+      COUNT_FIELDS.forEach(function (f) {
+        var v = String(r[head.indexOf(f)] || '');
+        if (!v) return;
+        (f === 'diet' ? v.split(', ') : [v]).forEach(function (x) {
+          res.counts[f][x] = (res.counts[f][x] || 0) + 1;
+        });
+      });
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function out_(msg) {
+  return ContentService.createTextOutput(msg);
+}
+
+// ---- for HR: menu in the spreadsheet ----
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Newsletter').addItem('Pick 5 winners', 'pickWinners').addToUi();
+}
+
+function pickWinners() {
+  var ui = SpreadsheetApp.getUi();
+  var s = SpreadsheetApp.getActive().getSheetByName('Draw');
+  if (!s || s.getLastRow() < 2) { ui.alert('No draw entries yet.'); return; }
+  var rows = s.getRange(2, 1, s.getLastRow() - 1, 5).getValues();
+  var latest = rows.map(function (r) { return String(r[0]); }).sort().pop();
+  var ask = ui.prompt('Pick 5 winners', 'Which issue? (e.g. ' + latest + ')', ui.ButtonSet.OK_CANCEL);
+  if (ask.getSelectedButton() !== ui.Button.OK) return;
+  var issue = ask.getResponseText().trim() || latest;
+
+  // One entry per name (the highest ticket count), so a second phone doesn't double someone's chances.
+  var best = {};
+  rows.forEach(function (r) {
+    if (String(r[0]) !== issue) return;
+    var name = String(r[3]).replace(/^'/, '').trim(), key = name.toLowerCase().replace(/\s+/g, ' ');
+    var t = Number(r[4]) || 0;
+    if (name && t > 0 && (!best[key] || t > best[key].t)) best[key] = { name: name, t: t };
+  });
+  var pool = Object.keys(best).map(function (k) { return best[k]; }), win = [];
+  while (win.length < 5 && pool.length) {
+    var total = pool.reduce(function (a, p) { return a + p.t; }, 0), x = Math.random() * total, i = 0;
+    for (; i < pool.length - 1; i++) { x -= pool[i].t; if (x < 0) break; }
+    win.push(pool.splice(i, 1)[0]);
+  }
+  if (!win.length) { ui.alert('No entries with tickets for ' + issue + '.'); return; }
+  var w = tab_('Winners', ['Issue', 'Drawn on', 'Name', 'Tickets']);
+  win.forEach(function (p) { w.appendRow([issue, new Date(), p.name, p.t]); });
+  ui.alert('Winners for ' + issue + ':\n\n' + win.map(function (p) { return p.name + ' (' + p.t + ' tickets)'; }).join('\n'));
+}
