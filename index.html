@@ -243,6 +243,10 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .collage .slot.big{grid-row:1 / 3}
 .collage .slot svg{width:24px;height:24px}
 .ev-text{font-size:15px}
+
+/* falling snow on the blue page background (behind the newsletter) */
+#bgsnow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.chrome,.mail,.sheet{position:relative;z-index:1}
 .ph{color:#1d2433;background:#fff3a6;box-shadow:0 0 0 2px #fff3a6;border-radius:3px;outline:1px dashed #c99a1c;outline-offset:2px}
 
 .valrow{display:grid;gap:12px}
@@ -286,6 +290,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
 }
 </style>
 
+<canvas id="bgsnow" aria-hidden="true"></canvas>
 <header class="chrome">
   <div class="eyebrow">Rolls-Right &middot; draft &middot; highlighted text is placeholder</div>
   <h1>Rolls-Right Newsletter &middot; January 2027</h1>
@@ -1098,6 +1103,24 @@ textarea{width:100%;min-height:70px;resize:vertical}
       lb.addEventListener("click",close); document.addEventListener("keydown",esc);
     });
   });
+
+  // background snowfall (skipped for people who prefer reduced motion)
+  (function(){
+    var c=document.getElementById("bgsnow"); if(!c||!c.getContext)return;
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();return;}
+    var x=c.getContext("2d"), dpr=Math.min(window.devicePixelRatio||1,2), W=0, H=0, flakes=[], last=0;
+    function size(){W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.min(140,Math.round(W*H/9000)); while(flakes.length<n)flakes.push(make(true)); flakes.length=n;}
+    function make(any){var r=Math.random()*2.6+0.8;return {x:Math.random()*W,y:any?Math.random()*H:-10,r:r,v:12+r*14+Math.random()*10,a:Math.random()*6.28,s:0.4+Math.random()*0.9,o:0.45+Math.random()*0.5};}
+    function tick(t){var dt=Math.min(0.05,(t-(last||t))/1000);last=t;x.clearRect(0,0,W,H);
+      for(var i=0;i<flakes.length;i++){var f=flakes[i];f.a+=dt*f.s;f.y+=f.v*dt;f.x+=Math.sin(f.a)*12*dt+6*dt;
+        if(f.y>H+10||f.x>W+10){flakes[i]=make(false);flakes[i].x=Math.random()*W;continue;}
+        x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle="rgba(255,255,255,"+f.o+")";x.fill();}
+      raf=requestAnimationFrame(tick);}
+    var raf=null; size(); window.addEventListener("resize",size);
+    document.addEventListener("visibilitychange",function(){if(document.hidden){cancelAnimationFrame(raf);raf=null;}else if(!raf){last=0;raf=requestAnimationFrame(tick);}});
+    raf=requestAnimationFrame(tick);
+  })();
 
   loadLocal();
   render();
