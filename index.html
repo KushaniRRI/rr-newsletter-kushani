@@ -166,7 +166,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .story50 .story h3{font-size:24px;margin:6px 0 4px}
 .story50 .when{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.04em}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 28px}
-.pgrid .wide{grid-column:1 / -1;aspect-ratio:16/9}
+
 .tag-s{display:inline-block;background:var(--gold-soft);color:var(--navy);font-weight:700;font-size:12px;border-radius:99px;padding:1px 8px;margin-right:4px;vertical-align:1px}
 @media (max-width:480px){.pgrid{padding:0 18px;gap:8px}.ceo-head{grid-template-columns:80px 1fr}}
 
@@ -181,6 +181,23 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .vid:hover .vthumb svg{transform:scale(1.1)}
 .vph{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#cfe3f5}
 .vt{font-family:var(--display);font-weight:600;font-size:15px}
+
+/* event photo grid + tap-to-enlarge */
+.pgrid{grid-template-columns:repeat(6,1fr)}
+.pgrid .ph-fig{margin:0;display:grid;gap:5px;min-width:0}
+.pgrid .wide{grid-column:1 / -1}
+.pgrid .tall{grid-column:span 3}
+.pgrid .third{grid-column:span 2}
+.ph-fig .zoom{position:relative;width:100%;border:0;padding:0;background:#e5eef7;border-radius:12px;overflow:hidden;display:block;cursor:zoom-in}
+.ph-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ph-fig .zoom:hover img{transform:scale(1.03)}
+.wide .zoom{aspect-ratio:3/2}.tall .zoom{aspect-ratio:3/4}.third .zoom{aspect-ratio:2/3}
+.ph-fig figcaption{font-size:12.5px;color:var(--muted);line-height:1.3}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,18,38,.92);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:82vh;width:auto;height:auto;border-radius:8px}
+.lb p{color:#fff;text-align:center;margin-top:10px;font-size:14px}
+.lb button{position:absolute;top:12px;right:14px;border:0;background:#fff;color:var(--navy);border-radius:99px;width:38px;height:38px;font-size:20px;font-weight:700}
+@media (max-width:480px){.pgrid .third{grid-column:span 2}.ph-fig figcaption{font-size:11.5px}}
 .ph{color:#1d2433;background:#fff3a6;box-shadow:0 0 0 2px #fff3a6;border-radius:3px;outline:1px dashed #c99a1c;outline-offset:2px}
 
 .valrow{display:grid;gap:12px}
@@ -281,11 +298,12 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <p class="when">Saturday, November 28, 2026</p>
     </div>
     <div class="pgrid">
-      <figure class="slot wide" data-slot="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 1</b>Wide shot of the room or the team</figcaption></figure>
-      <figure class="slot " data-slot="2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 2</b>Carlton at the AGM</figcaption></figure>
-      <figure class="slot " data-slot="3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 3</b>Award or recognition moment</figcaption></figure>
-      <figure class="slot " data-slot="4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 4</b>Team photo</figcaption></figure>
-      <figure class="slot " data-slot="5"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Photo 5</b>Cake, decor or a fun moment</figcaption></figure>
+      <figure class="ph-fig wide"><button class="zoom" type="button" aria-label="Enlarge photo: A gift bag for every guest"><img src="images/2027-01/gift-bags.jpg" alt="Black Rolls Right 50th Anniversary tote bags lined up on a table" loading="lazy"></button><figcaption>A gift bag for every guest</figcaption></figure>
+      <figure class="ph-fig tall"><button class="zoom" type="button" aria-label="Enlarge photo: The 50th anniversary cake"><img src="images/2027-01/cake.jpg" alt="Blue, white and gold three-tier cake with a gold 50 topper, in front of lit-up 50 marquee letters" loading="lazy"></button><figcaption>The 50th anniversary cake</figcaption></figure>
+      <figure class="ph-fig tall"><button class="zoom" type="button" aria-label="Enlarge photo: Recognition awards, ready for the night"><img src="images/2027-01/awards.jpg" alt="Rows of glass recognition awards on a table, with the lit-up 50 letters and blue and gold balloons behind" loading="lazy"></button><figcaption>Recognition awards, ready for the night</figcaption></figure>
+      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: Inside the bag"><img src="images/2027-01/gift-set.jpg" alt="Gift set: 50th tote bag, white Rolls Right tumbler, lunch bag and a pouch of chocolates" loading="lazy"></button><figcaption>Inside the bag</figcaption></figure>
+      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: A sweet keepsake"><img src="images/2027-01/chocolates.jpg" alt="Organza pouch with a 50 Years patch and Swiss chocolates" loading="lazy"></button><figcaption>A sweet keepsake</figcaption></figure>
+      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: Table settings in our colours"><img src="images/2027-01/cookie.jpg" alt="Navy and gold 50th anniversary cookie at a table setting" loading="lazy"></button><figcaption>Table settings in our colours</figcaption></figure>
     </div>
     <div class="pad story" style="padding-top:18px">
       <p><span class="tag-s">Sample text</span> Rolls-Right started in 1976 with a promise to deliver when it matters. On November 28 we marked fifty years of keeping that promise, with team members from our terminals, their families, and friends of the company together under one roof.</p>
@@ -940,7 +958,23 @@ textarea{width:100%;min-height:70px;resize:vertical}
     var m=url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if(!m)return;
     a.href="https://www.youtube.com/watch?v="+m[1]; a.target="_blank"; a.rel="noopener"; a.removeAttribute("aria-disabled");
     var t=a.querySelector(".vthumb"), ph=t.querySelector(".vph"); if(ph)ph.remove();
-    var img=document.createElement("img"); img.alt=""; img.loading="lazy"; img.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"; t.insertBefore(img,t.firstChild);
+    var img=document.createElement("img"); img.alt=""; img.loading="lazy"; img.onerror=function(){img.remove();}; img.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"; t.insertBefore(img,t.firstChild);
+  });
+
+  // tap a photo to see it full size
+  document.querySelectorAll(".ph-fig .zoom").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var img=btn.querySelector("img"), cap=btn.parentNode.querySelector("figcaption");
+      var lb=document.createElement("div"); lb.className="lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
+      var big=document.createElement("img"); big.src=img.src; big.alt=img.alt;
+      var p=document.createElement("p"); p.textContent=cap?cap.textContent:"";
+      var x=document.createElement("button"); x.type="button"; x.textContent="\u00d7"; x.setAttribute("aria-label","Close");
+      var wrap=document.createElement("div"); wrap.appendChild(big); wrap.appendChild(p);
+      lb.appendChild(x); lb.appendChild(wrap); document.body.appendChild(lb); x.focus();
+      function close(){lb.remove(); document.removeEventListener("keydown",esc); btn.focus();}
+      function esc(e){if(e.key==="Escape")close();}
+      lb.addEventListener("click",close); document.addEventListener("keydown",esc);
+    });
   });
 
   loadLocal();
