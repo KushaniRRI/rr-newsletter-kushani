@@ -295,8 +295,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     <div class="pad videos">
       <span class="label">Watch the highlights</span>
       <div class="vgrid">
-        <a class="vid" data-video="1" href="#" aria-disabled="true"><span class="vthumb"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.6A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6.1C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6.1C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e62117"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg><span class="vph">Video 1: link coming</span></span><span class="vt">50th Anniversary highlights</span></a>
-        <a class="vid" data-video="2" href="#" aria-disabled="true"><span class="vthumb"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.6A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6.1C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6.1C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e62117"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg><span class="vph">Video 2: link coming</span></span><span class="vt">AGM highlights</span></a>
+        <a class="vid" data-video="1" href="#" aria-disabled="true"><span class="vthumb"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.6A8.5 8.5 0 0 0 1.5 7.7C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6.1C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6.1C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#e62117"/><path d="M27 34l18-10-18-10z" fill="#fff"/></svg><span class="vph">Video 1: link coming</span></span><span class="vt">50th Anniversary &amp; AGM highlights</span></a>
       </div>
     </div>
   </section>
@@ -935,7 +934,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view);try{history.replaceState(null,"","#"+b.dataset.view);}catch(e){}});});
 
   // Highlight videos: paste YouTube links here (in order). Thumbnails load from YouTube.
-  var VIDEOS=["",""];
+  var VIDEOS=["https://youtu.be/jzTBrALZNIs"];
   VIDEOS.forEach(function(url,i){
     var a=document.querySelector('.vid[data-video="'+(i+1)+'"]'); if(!a||!url)return;
     var m=url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if(!m)return;
