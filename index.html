@@ -424,7 +424,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <span class="label">Redefining Rolls Right</span>
       <h3>Which value do you see most on your team right now?</h3>
       <div class="card" data-key="value">
-        <div class="opts" data-q="value">
+        <div class="opts" data-q="value" data-label="Which value do you see most on your team?">
           <button class="opt">Own the Load</button>
           <button class="opt">Performance Is the Path</button>
           <button class="opt">Help Each Other</button>
@@ -439,7 +439,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     <span class="label">Pulse check <span class="tag">your name is never shown</span></span>
     <h3>How has the last quarter been for you at work?</h3>
     <div class="card" data-key="pulse">
-      <div class="faces" data-q="pulse">
+      <div class="faces" data-q="pulse" data-label="How has the last quarter been for you at work?">
         <button class="opt" data-n="1" aria-label="Rough"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#f3c6bd"/><circle cx="12.5" cy="14.5" r="2" fill="#1d2433"/><circle cx="23.5" cy="14.5" r="2" fill="#1d2433"/><path d="M11 26c3-4 11-4 14 0" stroke="#1d2433" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><small>Rough</small></button>
         <button class="opt" data-n="2" aria-label="Meh"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#f7d9b0"/><circle cx="12.5" cy="14.5" r="2" fill="#1d2433"/><circle cx="23.5" cy="14.5" r="2" fill="#1d2433"/><path d="M12 25c3-2 9-2 12 0" stroke="#1d2433" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><small>Meh</small></button>
         <button class="opt" data-n="3" aria-label="OK"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#f8e6a8"/><circle cx="12.5" cy="14.5" r="2" fill="#1d2433"/><circle cx="23.5" cy="14.5" r="2" fill="#1d2433"/><path d="M12 24h12" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round"/></svg><small>OK</small></button>
@@ -448,7 +448,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       </div>
       <div class="follow" data-follow="pulse" hidden>
         <div style="font-weight:700">Where do you mostly work?</div>
-        <div class="opts" data-q="site">
+        <div class="opts" data-q="site" data-label="Where do you mostly work?">
           <button class="opt">United Blvd office</button>
           <button class="opt">E Broadway warehouse</button>
           <button class="opt">Calgary</button>
@@ -466,7 +466,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <h3>What ate most of your time lately?</h3>
       <p class="sub">Pick the one that hurt most. This list goes to Howard's AI Dev team, so the next thing we automate comes from you.</p>
       <div class="card" data-key="timesink">
-        <div class="opts" data-q="timesink">
+        <div class="opts" data-q="timesink" data-label="What ate most of your time lately?">
           <button class="opt">Chasing missing info by email or phone</button>
           <button class="opt">Typing the same order into two systems</button>
           <button class="opt">Waiting on another team</button>
@@ -566,14 +566,14 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <p class="sub"><span class="ph">Date, time and place. Send the event poster and it goes here.</span></p>
       <div class="card" data-key="rsvp">
         <div style="font-weight:700">Are you coming?</div>
-        <div class="opts" data-q="rsvp">
+        <div class="opts" data-q="rsvp" data-label="Coming to the next event?">
           <button class="opt">Yes, I'll be there</button>
           <button class="opt">Yes, plus one</button>
           <button class="opt">Can't make it</button>
         </div>
         <div class="follow" data-follow="rsvp" hidden>
           <div style="font-weight:700">Any food needs? Tap all that apply.</div>
-          <div class="opts" data-q="diet" data-multi="1">
+          <div class="opts" data-q="diet" data-label="Food needs" data-multi="1">
             <button class="opt">None</button><button class="opt">Vegetarian</button><button class="opt">Halal</button><button class="opt">No beef</button><button class="opt">Allergy</button>
           </div>
         </div>
@@ -618,7 +618,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <span class="label">Holiday season</span>
       <h3>How were the December holiday activities?</h3>
       <div class="card" data-key="potluck">
-        <div class="opts" data-q="potluck">
+        <div class="opts" data-q="potluck" data-label="How were the December holiday activities?">
           <button class="opt">Loved it</button><button class="opt">It was fine</button><button class="opt">Couldn't make it</button><button class="opt">Do more of these</button>
         </div>
         <div class="results" data-for="potluck" hidden></div>
@@ -631,7 +631,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     <span class="label">Help us plan</span>
     <h3>Vote for our next team activity</h3>
     <div class="card" data-key="xmas">
-      <div class="opts" data-q="xmas">
+      <div class="opts" data-q="xmas" data-label="Vote for our next team activity">
         <button class="opt">Team lunch</button><button class="opt">Bowling night</button><button class="opt">Spring BBQ</button><button class="opt">Trivia, office vs warehouse</button>
       </div>
       <div class="results" data-for="xmas" hidden></div>
@@ -644,7 +644,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <span class="label">Safety first <span class="tag">your name is never shown</span></span>
       <h3>Did you see a near miss or a hazard lately that nobody reported?</h3>
       <div class="card" data-key="safety">
-        <div class="opts" data-q="safety">
+        <div class="opts" data-q="safety" data-label="Saw a near miss or hazard nobody reported?">
           <button class="opt">No</button><button class="opt">Yes, I'll describe it</button>
         </div>
         <div class="follow" data-follow="safety" hidden>
@@ -659,7 +659,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   <section class="pad block ask">
     <h3>Last one. Was this issue worth your time?</h3>
     <div class="card" data-key="rate">
-      <div class="opts" data-q="rate">
+      <div class="opts" data-q="rate" data-label="Was this issue worth your time?">
         <button class="opt">Loved it</button><button class="opt">It was fine</button><button class="opt">Make it shorter</button>
       </div>
       <div class="results" data-for="rate" hidden></div>
@@ -835,11 +835,22 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(me.sentSnap&&me.sentSnap===snap()){btn.textContent="Sent \u2713";ok.hidden=false;ok.textContent="Thank you! Your answers are in.";}
     else{btn.textContent=me.sentSnap?"Send my updated answers":"Send my answers";ok.hidden=true;}
   }
+  // One column per question in the sheet, named by the question's data-label. Multi-picks are joined with " | ".
+  function qLabel(q){var g=document.querySelector('[data-q="'+q+'"]');return (g&&g.dataset.label)||q;}
+  function sheetRow(){
+    var row={};
+    document.querySelectorAll("[data-q][data-label]").forEach(function(g){
+      var q=g.dataset.q, v=me[q]; if(v==null||v===""||(Array.isArray(v)&&!v.length))return;
+      row[g.dataset.label]=q==="pulse"?PULSE[v-1]:Array.isArray(v)?v.join(" | "):v;
+    });
+    if(me.quiz&&me.quiz.done===3)row["Quiz score"]=me.quiz.score+" of 3";
+    if(me.nominated)row["Nominations sent"]=me.nominated;
+    return row;
+  }
   function sendAnswers(){
     if(!anyAnswer()){toast("Tap a few answers first");return;}
     var btn=$("send-answers");btn.disabled=true;btn.textContent="Sending\u2026";
-    var body=stripName(JSON.parse(JSON.stringify(me)));delete body.sentSnap;
-    var jobs=[post({type:"answers",id:AID,data:body})], name=(me.drawName||"").trim();
+    var jobs=[post({type:"answers",id:AID,data:sheetRow()})], name=(me.drawName||"").trim();
     if(name)jobs.push(post({type:"draw",id:DID,name:name,tickets:tickets()}));
     Promise.all(jobs).then(function(r){
       btn.disabled=false;
@@ -944,8 +955,8 @@ textarea{width:100%;min-height:70px;resize:vertical}
   function count(field,opts){
     var d={};opts.forEach(function(o){d[o]=0;});
     if(agg){
-      var c=agg.counts[field]||{};
-      Object.keys(c).forEach(function(k){var lab=field==="pulse"?PULSE[+k-1]:k;if(lab in d)d[lab]+=c[k];});
+      var c=agg.counts[qLabel(field)]||{};
+      Object.keys(c).forEach(function(k){if(k in d)d[k]+=c[k];});
       var x=me[field];
       if(Array.isArray(x))x.forEach(function(y){if(y in d)d[y]++;});
       else if(field==="pulse"&&x)d[PULSE[x-1]]++;
