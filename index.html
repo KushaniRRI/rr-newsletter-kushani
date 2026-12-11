@@ -198,6 +198,28 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .lb p{color:#fff;text-align:center;margin-top:10px;font-size:14px}
 .lb button{position:absolute;top:12px;right:14px;border:0;background:#fff;color:var(--navy);border-radius:99px;width:38px;height:38px;font-size:20px;font-weight:700}
 @media (max-width:480px){.pgrid .third{grid-column:span 2}.ph-fig figcaption{font-size:11.5px}}
+
+/* slideshow */
+.show{position:relative;margin:0 28px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:14px;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;gap:0;background:var(--navy)}
+.slide .zoom{position:relative;width:100%;aspect-ratio:4/3;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:#0f2557;border-radius:0}
+.slide .zoom::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(18px) brightness(.55)}
+.slide .zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--navy);color:#fff;padding:10px 14px;font-size:14px}
+.slide figcaption em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--gold);flex:none}
+.nav{position:absolute;top:calc(50% - 40px);transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.nav.prev{left:10px}.nav.next{right:10px}
+.nav:disabled{opacity:0;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:7px;padding-top:12px}
+.dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:#c7d8ea;transition:width .2s,background .2s}
+.dots button[aria-current="true"]{width:22px;background:var(--blue)}
+.album{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 28px 0}
+.album-link{text-decoration:none;display:inline-block}
+.album-link[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.album-note{font-size:13px;color:var(--muted)}
+@media (max-width:480px){.show{margin:0 18px}.album{padding:14px 18px 0}.nav{width:34px;height:34px;font-size:24px}}
 .ph{color:#1d2433;background:#fff3a6;box-shadow:0 0 0 2px #fff3a6;border-radius:3px;outline:1px dashed #c99a1c;outline-offset:2px}
 
 .valrow{display:grid;gap:12px}
@@ -297,14 +319,20 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <h3>50 years of Rolls-Right: our anniversary celebration and AGM</h3>
       <p class="when">Saturday, November 28, 2026</p>
     </div>
-    <div class="pgrid">
-      <figure class="ph-fig wide"><button class="zoom" type="button" aria-label="Enlarge photo: A gift bag for every guest"><img src="images/2027-01/gift-bags.jpg" alt="Black Rolls Right 50th Anniversary tote bags lined up on a table" loading="lazy"></button><figcaption>A gift bag for every guest</figcaption></figure>
-      <figure class="ph-fig tall"><button class="zoom" type="button" aria-label="Enlarge photo: The 50th anniversary cake"><img src="images/2027-01/cake.jpg" alt="Blue, white and gold three-tier cake with a gold 50 topper, in front of lit-up 50 marquee letters" loading="lazy"></button><figcaption>The 50th anniversary cake</figcaption></figure>
-      <figure class="ph-fig tall"><button class="zoom" type="button" aria-label="Enlarge photo: Recognition awards, ready for the night"><img src="images/2027-01/awards.jpg" alt="Rows of glass recognition awards on a table, with the lit-up 50 letters and blue and gold balloons behind" loading="lazy"></button><figcaption>Recognition awards, ready for the night</figcaption></figure>
-      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: Inside the bag"><img src="images/2027-01/gift-set.jpg" alt="Gift set: 50th tote bag, white Rolls Right tumbler, lunch bag and a pouch of chocolates" loading="lazy"></button><figcaption>Inside the bag</figcaption></figure>
-      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: A sweet keepsake"><img src="images/2027-01/chocolates.jpg" alt="Organza pouch with a 50 Years patch and Swiss chocolates" loading="lazy"></button><figcaption>A sweet keepsake</figcaption></figure>
-      <figure class="ph-fig third"><button class="zoom" type="button" aria-label="Enlarge photo: Table settings in our colours"><img src="images/2027-01/cookie.jpg" alt="Navy and gold 50th anniversary cookie at a table setting" loading="lazy"></button><figcaption>Table settings in our colours</figcaption></figure>
+    <div class="show" aria-roledescription="carousel" aria-label="Photos from the 50th anniversary celebration">
+      <div class="track" tabindex="0">
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="1 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: A gift bag for every guest" style="--bg:url('images/2027-01/gift-bags.jpg')"><img src="images/2027-01/gift-bags.jpg" alt="Black Rolls Right 50th Anniversary tote bags lined up on a table" loading="lazy"></button><figcaption><span>A gift bag for every guest</span><em>1 / 6</em></figcaption></figure>
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="2 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: The 50th anniversary cake" style="--bg:url('images/2027-01/cake.jpg')"><img src="images/2027-01/cake.jpg" alt="Blue, white and gold three-tier cake with a gold 50 topper, in front of lit-up 50 marquee letters" loading="lazy"></button><figcaption><span>The 50th anniversary cake</span><em>2 / 6</em></figcaption></figure>
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="3 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: Recognition awards, ready for the night" style="--bg:url('images/2027-01/awards.jpg')"><img src="images/2027-01/awards.jpg" alt="Rows of glass recognition awards on a table, with the lit-up 50 letters and blue and gold balloons behind" loading="lazy"></button><figcaption><span>Recognition awards, ready for the night</span><em>3 / 6</em></figcaption></figure>
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="4 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: Inside the bag" style="--bg:url('images/2027-01/gift-set.jpg')"><img src="images/2027-01/gift-set.jpg" alt="Gift set: 50th tote bag, white Rolls Right tumbler, lunch bag and a pouch of chocolates" loading="lazy"></button><figcaption><span>Inside the bag</span><em>4 / 6</em></figcaption></figure>
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="5 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: A sweet keepsake" style="--bg:url('images/2027-01/chocolates.jpg')"><img src="images/2027-01/chocolates.jpg" alt="Organza pouch with a 50 Years patch and Swiss chocolates" loading="lazy"></button><figcaption><span>A sweet keepsake</span><em>5 / 6</em></figcaption></figure>
+        <figure class="slide ph-fig" role="group" aria-roledescription="slide" aria-label="6 of 6"><button class="zoom" type="button" aria-label="Enlarge photo: Table settings in our colours" style="--bg:url('images/2027-01/cookie.jpg')"><img src="images/2027-01/cookie.jpg" alt="Navy and gold 50th anniversary cookie at a table setting" loading="lazy"></button><figcaption><span>Table settings in our colours</span><em>6 / 6</em></figcaption></figure>
+      </div>
+      <button class="nav prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="nav next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="dots"><button type="button" aria-label="Go to photo 1"></button><button type="button" aria-label="Go to photo 2"></button><button type="button" aria-label="Go to photo 3"></button><button type="button" aria-label="Go to photo 4"></button><button type="button" aria-label="Go to photo 5"></button><button type="button" aria-label="Go to photo 6"></button></div>
     </div>
+    <div class="album"><a class="go album-link" id="album-link" href="#" aria-disabled="true">See the full AGM album &rarr;</a><span class="album-note" id="album-note">Album link coming soon</span></div>
     <div class="pad story" style="padding-top:18px">
       <p><span class="tag-s">Sample text</span> Rolls-Right started in 1976 with a promise to deliver when it matters. On November 28 we marked fifty years of keeping that promise, with team members from our terminals, their families, and friends of the company together under one roof.</p>
       <p>At the AGM, Carlton looked back on how far we've come and shared where we're heading next. We recognised the people who keep Rolls-Right moving, presented our four values, and raised a glass to the next fifty years.</p>
@@ -960,6 +988,39 @@ textarea{width:100%;min-height:70px;resize:vertical}
     var t=a.querySelector(".vthumb"), ph=t.querySelector(".vph"); if(ph)ph.remove();
     var img=document.createElement("img"); img.alt=""; img.loading="lazy"; img.onerror=function(){img.remove();}; img.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"; t.insertBefore(img,t.firstChild);
   });
+
+  // Full AGM album: paste the album link between the quotes.
+  var ALBUM_URL="";
+  if(ALBUM_URL){var al=$("album-link");al.href=ALBUM_URL;al.target="_blank";al.rel="noopener";al.removeAttribute("aria-disabled");$("album-note").remove();}
+
+  // slideshow: swipe, arrows, dots, gentle auto-advance until someone touches it
+  (function(){
+    var show=document.querySelector(".show"); if(!show)return;
+    var track=show.querySelector(".track"), slides=[].slice.call(track.children), dots=[].slice.call(show.querySelectorAll(".dots button"));
+    var prev=show.querySelector(".prev"), next=show.querySelector(".next"), cur=0, auto=null;
+    function go(i){i=(i+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft,behavior:"smooth"});}
+    function mark(){
+      var i=Math.round(track.scrollLeft/track.clientWidth); cur=Math.max(0,Math.min(slides.length-1,i));
+      dots.forEach(function(d,j){d.setAttribute("aria-current",j===cur?"true":"false");});
+    }
+    function stop(){if(auto){clearInterval(auto);auto=null;}}
+    prev.addEventListener("click",function(){stop();go(cur-1);});
+    next.addEventListener("click",function(){stop();go(cur+1);});
+    dots.forEach(function(d,j){d.addEventListener("click",function(){stop();go(j);});});
+    track.addEventListener("scroll",function(){window.requestAnimationFrame(mark);},{passive:true});
+    ["pointerdown","touchstart","wheel","keydown"].forEach(function(ev){track.addEventListener(ev,stop,{passive:true});});
+    track.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(cur+1);}else if(e.key==="ArrowLeft"){go(cur-1);}});
+    mark();
+    var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!still&&"IntersectionObserver" in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting&&!auto&&!show.dataset.touched){auto=setInterval(function(){go(cur+1);},4500);}
+        else if(!e.isIntersecting)stop();
+      });},{threshold:.6}).observe(show);
+      show.addEventListener("pointerdown",function(){show.dataset.touched="1";});
+      [prev,next].concat(dots).forEach(function(b){b.addEventListener("click",function(){show.dataset.touched="1";});});
+    }
+  })();
 
   // tap a photo to see it full size
   document.querySelectorAll(".ph-fig .zoom").forEach(function(btn){
