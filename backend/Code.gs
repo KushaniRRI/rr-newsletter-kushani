@@ -6,15 +6,16 @@
  * Copy the Web app URL into the newsletter.
  *
  * Tabs it creates (one row per phone / entry, every issue in the same sheet):
- *   Answers          - tap answers. No names.
+ *   Answers          - tap answers, one column per question. No names.
+ *                      New questions in the newsletter add their own column; no script change needed.
  *   Draw             - names and ticket counts only. Not linked to Answers.
  *   Written answers  - time-sink and safety notes. No names.
  *   Nominations      - peer nominations (the nominee's name, not the sender's).
  *   Winners          - filled by the "Newsletter > Pick 5 winners" menu.
  */
 
-var ANSWER_FIELDS = ['value', 'pulse', 'site', 'timesink', 'rsvp', 'diet', 'potluck', 'xmas', 'safety', 'rate', 'quiz', 'nominated'];
-var COUNT_FIELDS = ['value', 'pulse', 'timesink', 'rsvp', 'diet', 'potluck', 'xmas', 'rate'];
+var FIXED = ['Issue', 'Phone', 'Updated'];
+var MULTI = ' | ';   // several picks in one answer are joined with this
 
 function tab_(name, headers) {
   var ss = SpreadsheetApp.getActive();
@@ -62,13 +63,17 @@ function doPost(e) {
 
     if (b.type === 'answers') {
       var d = b.data || {};
-      var row = [issue, clean_(b.id, 40), now];
-      ANSWER_FIELDS.forEach(function (f) {
-        var v = d[f];
-        if (f === 'quiz') v = v && v.done ? (v.score || 0) + ' of 3' : '';
-        row.push(clean_(v, 120));
+      var s = tab_('Answers', FIXED);
+      var head = s.getRange(1, 1, 1, Math.max(s.getLastColumn(), FIXED.length)).getValues()[0].map(String);
+      var keys = Object.keys(d).slice(0, 60);
+      keys.forEach(function (k) {
+        var h = clean_(k, 100);
+        if (h && head.indexOf(h) < 0) { head.push(h); s.getRange(1, head.length).setValue(h).setFontWeight('bold'); }
       });
-      upsert_(tab_('Answers', ['Issue', 'Phone', 'Updated'].concat(ANSWER_FIELDS)), issue, row[1], row);
+      var row = head.map(function () { return ''; });
+      row[0] = issue; row[1] = clean_(b.id, 40); row[2] = now;
+      keys.forEach(function (k) { var i = head.indexOf(clean_(k, 100)); if (i > 2) row[i] = clean_(d[k], 200); });
+      upsert_(s, issue, row[1], row);
     } else if (b.type === 'draw') {
       var t = Math.max(0, Math.min(10, parseInt(b.tickets, 10) || 0));
       upsert_(tab_('Draw', ['Issue', 'Entry', 'Date', 'Name', 'Tickets']), issue, clean_(b.id, 40),
@@ -93,21 +98,19 @@ function doGet(e) {
   var issue = String((e.parameter || {}).issue || '');
   var exclude = String((e.parameter || {}).exclude || '');
   var res = { n: 0, counts: {} };
-  COUNT_FIELDS.forEach(function (f) { res.counts[f] = {}; });
   var s = SpreadsheetApp.getActive().getSheetByName('Answers');
   if (s && s.getLastRow() > 1) {
-    var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
+    var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
     var rows = s.getRange(2, 1, s.getLastRow() - 1, head.length).getValues();
     rows.forEach(function (r) {
       if (String(r[0]) !== issue || String(r[1]) === exclude) return;
       res.n++;
-      COUNT_FIELDS.forEach(function (f) {
-        var v = String(r[head.indexOf(f)] || '');
-        if (!v) return;
-        (f === 'diet' ? v.split(', ') : [v]).forEach(function (x) {
-          res.counts[f][x] = (res.counts[f][x] || 0) + 1;
-        });
-      });
+      for (var i = FIXED.length; i < head.length; i++) {
+        var v = String(r[i] || '').replace(/^'/, '');
+        if (!v) continue;
+        var c = res.counts[head[i]] = res.counts[head[i]] || {};
+        v.split(MULTI).forEach(function (x) { c[x] = (c[x] || 0) + 1; });
+      }
     });
   }
   return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
