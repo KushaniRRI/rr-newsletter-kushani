@@ -247,6 +247,12 @@ textarea{width:100%;min-height:70px;resize:vertical}
 /* falling snow on the blue page background (behind the newsletter) */
 #bgsnow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .chrome,.mail,.sheet{position:relative;z-index:1}
+
+/* Microsoft Forms send step */
+.sendbox{background:#e8f1fb;border:2px solid #b9d3ea;border-radius:14px;padding:20px;display:grid;gap:8px;text-align:center;justify-items:center;margin-bottom:14px}
+.sendbox b{font-family:var(--display);font-size:22px;color:var(--navy)}
+.sendbox span{color:var(--ink);font-size:15px;max-width:44ch}
+.sendbox .go{text-decoration:none;font-size:17px;padding:12px 22px}
 .ph{color:#1d2433;background:#fff3a6;box-shadow:0 0 0 2px #fff3a6;border-radius:3px;outline:1px dashed #c99a1c;outline-offset:2px}
 
 .valrow{display:grid;gap:12px}
@@ -658,7 +664,15 @@ textarea{width:100%;min-height:70px;resize:vertical}
       </div>
       <div class="results" data-for="rate" hidden></div>
     </div>
+    <div class="sendbox" id="send-box" hidden>
+      <span class="label">Step 1</span>
+      <b>Send your answers</b>
+      <span>This opens a short form with your answers already filled in. Just tap <strong>Submit</strong>. Your name is not on it.</span>
+      <a class="go" id="send-answers" href="#" target="_blank" rel="noopener">Send my answers &rarr;</a>
+      <span class="ok" id="send-ok" hidden>Thank you! If you change an answer later, tap the button again.</span>
+    </div>
     <div class="summary">
+      <span class="label" id="step2" hidden>Step 2</span>
       <b id="sum-head">You have 0 tickets</b>
       <span id="sum-sub">Answer the questions above, then add your name to enter the draw.</span>
       <div class="row">
@@ -777,6 +791,33 @@ textarea{width:100%;min-height:70px;resize:vertical}
   var SHEET_URL="";
   var ISSUE="2027-01";   // change for each new issue, e.g. "2027-04"
   var sheet=!!SHEET_URL, agg=null;
+
+  // ---------- Microsoft Forms (pre-filled links; no sign-in needed) ----------
+  var FORM_ANSWERS="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CunYk3Vly0yjY_YwOvHY69UyUIyawO5Mh82SqtTu299UOVVSUDFGNFRaMlRHR05HSzU3SVA1RUFZTS4u";
+  var FORM_DRAW="";   // draw form link (id only), e.g. "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=..."
+  var DRAW_Q={name:"",tickets:""};   // question codes from the draw form's pre-filled link
+  // question code -> [what to send, "c" for a choice question or "t" for text]
+  var ANS_Q=[
+    ["r8b66250ed0764c85a83cb6b495ea6466",function(){return me.value;},"c"],
+    ["r53d0fc29f4c94c638747acf6fa13541d",function(){return me.pulse?PULSE[me.pulse-1]:"";},"c"],
+    ["rc47085e48365470998acb5b026eb2956",function(){return me.site;},"c"],
+    ["rf21f41afc96b4eadb15a9156fdd6386b",function(){return me.timesink;},"c"],
+    ["r1878669e71954a93a5f70ea8598e7896",function(){return me.tsDetail;},"t"],
+    ["r7c73c802e4744824aefcdc5ea37ecf72",function(){return me.nom&&me.nom.value;},"c"],
+    ["r8b72c6f3cd3a40caaf80fc86a0faad18",function(){return me.nom&&me.nom.nominee;},"t"],
+    ["r6ad10183591945a5b72998dede9994ca",function(){return me.nom&&me.nom.why;},"t"],
+    ["r17453ce0ef8e4135ac71a3de2e184386",function(){return me.rsvp;},"c"],
+    ["rc5d820d8e463480480501c4321edea73",function(){return (me.diet||[]).join(", ");},"t"],
+    ["r7998b3014a0842de988f1cd126b5c1c1",function(){return me.potluck;},"c"],
+    ["r9ac836a691f54df4a4b27328cd3b10c0",function(){return me.xmas;},"c"],
+    ["r1e14593c5b9d4c0f813ad81bd98db9e6",function(){return me.safety;},"c"],
+    ["r61ffa52c8ce8484c8d66382734128677",function(){return me.safetyDetail;},"t"],
+    ["rdf48bc5ef61346398d56b7f41f4fe392",function(){return me.rate;},"c"]
+  ];
+  var forms=!!FORM_ANSWERS&&!sheet;
+  function fv(v,kind){v=String(v||"").trim().slice(0,500);return kind==="c"?encodeURIComponent('"'+v+'"'):encodeURIComponent(v);}
+  function answersUrl(){return FORM_ANSWERS+ANS_Q.map(function(q){var v=q[1]();return v?"&"+q[0]+"="+fv(v,q[2]):"";}).join("");}
+  function drawUrl(){var u=FORM_DRAW;if(DRAW_Q.name&&me.drawName)u+="&"+DRAW_Q.name+"="+fv(me.drawName,"t");if(DRAW_Q.tickets)u+="&"+DRAW_Q.tickets+"="+fv(String(tickets()),"t");return u;}
   function devId(k){var v="";try{v=localStorage.getItem(k)||"";}catch(e){}
     if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem(k,v);}catch(e){}}return v;}
   var AID=devId("rr-nl-answers-id"), DID=devId("rr-nl-draw-id");  // two unlinked ids: answers never carry a name
@@ -812,6 +853,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   }
   function save(){
     me.tickets=tickets(); me.updated=Date.now();
+    if(forms){saveLocal();setSave("saved on this phone, send it at the bottom");return;}
     if(sheet){
       saveLocal(); setSave("saving");
       clearTimeout(saveT);
@@ -841,6 +883,11 @@ textarea{width:100%;min-height:70px;resize:vertical}
   }
   // Notes and nominations live in the viewer's own HR-only record; one write at a time through the queue.
   function addTo(coll,data){
+    if(forms){
+      if(coll==="notes"){if(data.kind==="Safety")me.safetyDetail=data.text;else me.tsDetail=data.text;}
+      else me.nom={value:data.value,nominee:data.nominee,why:data.why};
+      save();return Promise.resolve(true);
+    }
     if(sheet)return post({type:coll==="notes"?"note":"nom",data:data});
     if(!db||!writable)return Promise.resolve(false);
     (coll==="notes"?priv.notes:priv.noms).push(data);
@@ -862,6 +909,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(prev!=null&&n>prev)toast("+1 ticket · "+n+" of 10");
     var named=!!(me.drawName||"").trim();
     $("sum-head").textContent=n===10?"All 10 tickets":"You have "+n+" ticket"+(n===1?"":"s");
+    if(forms){$("sum-sub").textContent="Add your name and tap Enter the draw. A small form opens with your tickets filled in. Tap Submit.";return;}
     $("sum-sub").textContent=named?"You're in the draw as "+me.drawName.trim()+". More answers, more tickets.":"Add your name below to enter the draw.";
   }
 
@@ -907,10 +955,10 @@ textarea{width:100%;min-height:70px;resize:vertical}
   // ---------- team view render ----------
   function renderTeam(){
     var n=agg?agg.n+(anyAnswer()?1:0):votes().length;
-    var cap=(db&&uid)||agg?"How the team answered so far · "+n+" "+(n===1?"person":"people"):"Your pick · team totals show here once the page goes live";
+    var cap=(db&&uid)||agg?"How the team answered so far · "+n+" "+(n===1?"person":"people"):(forms?"Your pick · team results will be shared in the next issue":"Your pick · team totals show here once the page goes live");
     document.querySelectorAll(".results[data-for]").forEach(function(el){
       var k=el.dataset.for;
-      if(!answered(k)){el.hidden=true;return;}
+      if(forms||!answered(k)){el.hidden=true;return;}
       if(k==="pulse")bars(el,count("pulse",PULSE),PULSE[me.pulse-1],cap);
       else bars(el,count(k,options(k)),me[k],cap);
     });
@@ -931,7 +979,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(me.drawName&&!$("draw-name").value)$("draw-name").value=me.drawName;
   }
   function showFollow(k,on){var f=document.querySelector('[data-follow="'+k+'"]');if(f)f.hidden=!on;}
-  function render(prev){applyMine();renderTickets(prev);renderTeam();if(isAdmin)renderHR();}
+  function render(prev){applyMine();renderTickets(prev);renderTeam();if(isAdmin)renderHR();if(forms)$("send-answers").href=answersUrl();}
 
   // ---------- answering ----------
   document.querySelectorAll("[data-q]").forEach(function(group){
@@ -983,6 +1031,11 @@ textarea{width:100%;min-height:70px;resize:vertical}
   $("draw-save").addEventListener("click",function(){
     var n=$("draw-name").value.trim(); if(!n){$("draw-name").focus();return;}
     me.drawName=n; render(); save();
+    if(forms){
+      if(!FORM_DRAW){$("draw-ok").hidden=false;$("draw-ok").textContent="The draw opens soon.";return;}
+      window.open(drawUrl(),"_blank","noopener");
+      $("draw-ok").hidden=false;$("draw-ok").textContent="Tap Submit on the form to finish entering the draw.";return;
+    }
     $("draw-ok").hidden=false; $("draw-ok").textContent="You're in the draw.";
   });
 
@@ -1163,6 +1216,15 @@ textarea{width:100%;min-height:70px;resize:vertical}
   render();
 
   // ---------- connect to the shared store ----------
+  if(forms){
+    $("send-box").hidden=false;$("step2").hidden=false;
+    $("send-answers").addEventListener("click",function(){$("send-ok").hidden=false;});
+    $("ts-ok").textContent="Added. It's sent when you tap Send my answers at the bottom.";
+    $("safety-ok").textContent="Added. It's sent to the JHSC when you tap Send my answers at the bottom.";
+    document.querySelector("#nom-preview .hd").textContent="Nomination added. Send it with your answers at the bottom";
+    $("draw-save").textContent="Enter the draw \u2192";
+    setSave(anyAnswer()?"saved on this phone, send it at the bottom":"");render();return;
+  }
   if(sheet){setSave(anyAnswer()?"saved":"");loadAgg();setInterval(function(){if(!document.hidden)loadAgg();},60000);return;}
   if(!window.claude||!window.claude.use){preview();return;}
   Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
