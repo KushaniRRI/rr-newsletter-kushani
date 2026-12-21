@@ -98,6 +98,20 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .nomcard .v{font-size:13px;color:var(--blue);font-weight:700}
 
 .quiz{display:grid;gap:14px}
+.petwall{display:grid;gap:12px}
+.cork{border-radius:16px;padding:20px 14px 22px;background:#c99a63 radial-gradient(rgba(90,55,20,.22) 1px,transparent 1.4px) 0 0/7px 7px;box-shadow:inset 0 0 0 6px #8a5a2b,inset 0 0 18px rgba(60,30,5,.35)}
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px}
+.pet{margin:0;position:relative;background:#fff;padding:8px 8px 10px;box-shadow:0 6px 14px rgba(40,20,0,.3);transform:rotate(var(--r,0deg));display:grid;gap:6px;text-align:center}
+.pet::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c0392b 60%,#7d1d12);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.pet:nth-child(3n+2)::before{background:radial-gradient(circle at 35% 35%,#8fc1ff,#1e6fe0 60%,#0f2557)}
+.pet:nth-child(3n)::before{background:radial-gradient(circle at 35% 35%,#ffe28a,#d9a62e 60%,#8a6510)}
+.pet .pp{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:2px;background:repeating-linear-gradient(135deg,#eef3fa 0 8px,#e2eaf5 8px 16px);border:2px dashed #9fb6d6;color:#6f88ad;font-size:11px;font-weight:700}
+.pet .pp svg{width:34px;height:34px}
+.pet img.pp{border:0;object-fit:cover;width:100%;height:auto}
+.pet b{font-family:var(--script);font-weight:400;color:var(--navy);font-size:20px;line-height:1.1}
+.pet small{font-size:12px;color:var(--muted);line-height:1.3}
+.petwall .sub2{color:var(--muted);font-size:14.5px}
+
 .recog{display:grid;gap:12px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .rcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px 14px;display:grid;justify-items:center;text-align:center;gap:6px;align-content:start}
@@ -637,6 +651,24 @@ textarea{width:100%;min-height:70px;resize:vertical}
         <div class="collage"><figure class="slot big"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Collage photo</figcaption></figure><figure class="slot "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Photo</figcaption></figure><figure class="slot "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Photo</figcaption></figure></div>
         <p class="ev-text"><span class="ph">A line or two about the decorations, and the winning floor.</span></p>
       </article>
+    </div>
+  </section>
+
+  <section class="pad block petwall" id="pet-wall">
+    <span class="label">Our office pet wall · now digital</span>
+    <h3 style="font-size:22px">Meet the pets of Rolls-Right</h3>
+    <p class="sub2">The furry (and not so furry) family members behind our team. Want your pet on the wall next issue? Send a photo and their name to HR.</p>
+    <div class="cork">
+      <div class="pets">
+        <figure class="pet" style="--r:-2.5deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:1.8deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:-1deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:2.6deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:1.2deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:-2.2deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:2deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+        <figure class="pet" style="--r:-1.5deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b class="ph">Pet's name</b><small><span class="ph">Owner's name, team</span></small></figure>
+      </div>
     </div>
   </section>
 
