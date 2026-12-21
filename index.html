@@ -759,6 +759,14 @@ textarea{width:100%;min-height:70px;resize:vertical}
         <figure class="pet" style="--r:2deg"><span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.5c2.8 0 5.6 3.8 5.6 6.2 0 1.9-1.6 2.6-3.1 2.2-1-.3-1.6-.6-2.5-.6s-1.5.3-2.5.6c-1.5.4-3.1-.3-3.1-2.2 0-2.4 2.8-6.2 5.6-6.2z"/></svg>Pet photo</span><b>Charlie</b><span class="who"><b>Gee's dog</b> · <span class="ph">Breed</span></span><ul><li><i aria-hidden="true">🎂</i><span><span class="ph">Birthday</span></span></li><li><i aria-hidden="true">❤️</i><span><span class="ph">Favourite things</span></span></li><li><i aria-hidden="true">⭐</i><span><span class="ph">A fun fact</span></span></li></ul></figure>
       </div>
     </div>
+    <div class="card" data-key="petperson" style="margin-top:6px">
+      <span class="label">Quick vote</span>
+      <h3 style="font-size:20px">So, are you a dog person or a cat person?</h3>
+      <div class="opts" data-q="petperson" data-label="Dog person or cat person?">
+        <button class="opt"><span aria-hidden="true">🐶 </span><b>Dog person</b></button><button class="opt"><span aria-hidden="true">🐱 </span><b>Cat person</b></button><button class="opt"><span aria-hidden="true">🐶🐱 </span><b>Both!</b></button><button class="opt"><b>Neither</b></button>
+      </div>
+      <div class="results" data-for="petperson" hidden></div>
+    </div>
   </section>
 
   <section class="pad block ask">
@@ -835,6 +843,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <div class="results" id="hr-diet"></div>
       <div class="results" id="hr-potluck"></div>
       <div class="results" id="hr-xmas"></div>
+      <div class="results" id="hr-pets"></div>
       <div class="results" id="hr-rate"></div>
     </div>
     <div class="panel">
@@ -876,7 +885,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var KEYS=["value","pulse","timesink","nominate","quiz","rsvp","potluck","xmas","safety","rate"];
+  var KEYS=["value","pulse","timesink","nominate","quiz","rsvp","potluck","xmas","safety","petperson","rate"];
   var PULSE=["Rough","Meh","OK","Good","Great"];
   var SITES=["United Blvd office","E Broadway warehouse","Calgary","Remote"];
   var me={};            // this viewer's answers, mirrored to votes/<id>
@@ -972,7 +981,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(k==="quiz")return !!(me.quiz&&me.quiz.done===3);
     return !!me[k];
   }
-  function tickets(){return KEYS.filter(answered).length;}
+  function tickets(){return Math.min(10,KEYS.filter(answered).length);}  // 11 questions, max 10 tickets
 
   // ---------- saving ----------
   var queue=Promise.resolve(), saveT=null;
@@ -1023,7 +1032,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   }
 
   // ---------- tickets ----------
-  var stubs=$("stubs"); KEYS.forEach(function(){stubs.appendChild(document.createElement("i"));});
+  var stubs=$("stubs"); for(var si=0;si<10;si++)stubs.appendChild(document.createElement("i"));
   var toastT;
   function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},1600);}
   function renderTickets(prev){
@@ -1032,9 +1041,10 @@ textarea{width:100%;min-height:70px;resize:vertical}
     stubs.querySelectorAll("i").forEach(function(c,i){c.classList.toggle("on",i<n);});
     KEYS.forEach(function(k){var c=document.querySelector('.card[data-key="'+k+'"]');if(c)c.classList.toggle("done",answered(k));});
     if(prev!=null&&n>prev)toast("+1 ticket · "+n+" of 10");
+    else if(prev===10&&n===10&&KEYS.filter(answered).length>10)toast("You already have all 10 tickets!");
     var named=!!(me.drawName||"").trim();
     $("sum-head").textContent=n===10?"All 10 tickets":"You have "+n+" ticket"+(n===1?"":"s");
-    if(sheet){$("sum-sub").textContent="Every question you answer is a ticket. Add your name and tap Enter the draw.";return;}
+    if(sheet){$("sum-sub").textContent="Every question you answer is a ticket, up to 10. Add your name and tap Enter the draw.";return;}
     $("sum-sub").textContent=named?"You're in the draw as "+me.drawName.trim()+". More answers, more tickets.":"Add your name below to enter the draw.";
   }
 
@@ -1240,6 +1250,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     bars($("hr-diet"),count("diet",options("diet")),null,"Event food needs");
     bars($("hr-potluck"),count("potluck",options("potluck")),null,"Holiday activities");
     bars($("hr-xmas"),count("xmas",options("xmas")),null,"Next activity vote");
+    bars($("hr-pets"),count("petperson",options("petperson")),null,"Dog person or cat person");
     bars($("hr-rate"),count("rate",options("rate")),null,"Was this issue worth it");
 
     var nl=$("hr-notes"); nl.textContent="";
