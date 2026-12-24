@@ -98,6 +98,22 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .nomcard .v{font-size:13px;color:var(--blue);font-weight:700}
 
 .quiz{display:grid;gap:14px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
+.mtile{border:0;padding:0;margin:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e5eef7;cursor:zoom-in;position:relative}
+.mtile.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.mtile.wide{grid-column:span 2;aspect-ratio:auto}
+.mtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.mtile:hover img{transform:scale(1.04)}
+.mhint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.glb{position:fixed;inset:0;z-index:50;background:rgba(8,18,38,.94);display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 12px 16px;touch-action:pan-y}
+.glb img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:8px}
+.glb .gcap{color:#fff;text-align:center;font-size:14px;margin-top:10px}
+.glb .gcap b{font-family:var(--mono);font-weight:500;opacity:.75;margin-left:6px}
+.glb button{position:absolute;border:0;background:#fff;color:var(--navy);border-radius:99px;width:42px;height:42px;font-size:22px;font-weight:700;display:grid;place-items:center}
+.glb .gx{top:12px;right:14px}
+.glb .gp{left:10px;top:50%;transform:translateY(-50%)}
+.glb .gn{right:10px;top:50%;transform:translateY(-50%)}
+
 .petwall{display:grid;gap:12px}
 .cork{border-radius:16px;padding:20px 14px 22px;background:#c99a63 radial-gradient(rgba(90,55,20,.22) 1px,transparent 1.4px) 0 0/7px 7px;box-shadow:inset 0 0 0 6px #8a5a2b,inset 0 0 18px rgba(60,30,5,.35)}
 .pets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
@@ -657,9 +673,10 @@ textarea{width:100%;min-height:70px;resize:vertical}
         <p class="ev-text"><span class="ph">A line or two about the competition, and the winners.</span></p>
       </article>
       <article class="ev">
-        <div class="ev-head"><h4>Christmas floor decorating competition</h4><span class="tag">photos coming soon</span></div>
-        <p class="ev-meta">December &middot; which teams or floors took part</p>
-        <div class="collage"><figure class="slot big"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Collage photo</figcaption></figure><figure class="slot "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Photo</figcaption></figure><figure class="slot "><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption>Photo</figcaption></figure></div>
+        <div class="ev-head"><h4>Christmas floor decorating competition</h4></div>
+        <p class="ev-meta">December &middot; <span class="ph">which teams or floors took part</span></p>
+        <div class="mosaic" data-gallery="floor"><button class="mtile big" type="button" data-full="images/2027-01/floor/floor-01.jpg" aria-label="Open photo 1 of 11: Our Christmas tree and gifts"><img src="images/2027-01/floor/floor-01-t.jpg" alt="Our Christmas tree and gifts" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-02.jpg" aria-label="Open photo 2 of 11: The hand-drawn fireplace wall"><img src="images/2027-01/floor/floor-02-t.jpg" alt="The hand-drawn fireplace wall" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-03.jpg" aria-label="Open photo 3 of 11: Gingerbread, stockings and a tinsel tree"><img src="images/2027-01/floor/floor-03-t.jpg" alt="Gingerbread, stockings and a tinsel tree" loading="lazy"></button><button class="mtile wide" type="button" data-full="images/2027-01/floor/floor-04.jpg" aria-label="Open photo 4 of 11: Chalk-art winter village on the window"><img src="images/2027-01/floor/floor-04-t.jpg" alt="Chalk-art winter village on the window" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-05.jpg" aria-label="Open photo 5 of 11: Stockings and icicles"><img src="images/2027-01/floor/floor-05-t.jpg" alt="Stockings and icicles" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-06.jpg" aria-label="Open photo 6 of 11: Elves and gingerbread on the cubicles"><img src="images/2027-01/floor/floor-06-t.jpg" alt="Elves and gingerbread on the cubicles" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-07.jpg" aria-label="Open photo 7 of 11: The front desk, trimmed with snowflakes"><img src="images/2027-01/floor/floor-07-t.jpg" alt="The front desk, trimmed with snowflakes" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-08.jpg" aria-label="Open photo 8 of 11: Garland all the way down the hallway"><img src="images/2027-01/floor/floor-08-t.jpg" alt="Garland all the way down the hallway" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-09.jpg" aria-label="Open photo 9 of 11: Gold tinsel and snowman stockings"><img src="images/2027-01/floor/floor-09-t.jpg" alt="Gold tinsel and snowman stockings" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-10.jpg" aria-label="Open photo 10 of 11: Stockings along the cubicles"><img src="images/2027-01/floor/floor-10-t.jpg" alt="Stockings along the cubicles" loading="lazy"></button><button class="mtile" type="button" data-full="images/2027-01/floor/floor-11.jpg" aria-label="Open photo 11 of 11: Chalk-art snowmen on the window"><img src="images/2027-01/floor/floor-11-t.jpg" alt="Chalk-art snowmen on the window" loading="lazy"></button></div>
+        <p class="mhint">Tap any photo to see it bigger and swipe through all 11.</p>
         <p class="ev-text"><span class="ph">A line or two about the decorations, and the winning floor.</span></p>
       </article>
     </div>
@@ -1357,6 +1374,31 @@ textarea{width:100%;min-height:70px;resize:vertical}
       function esc(e){if(e.key==="Escape")close();}
       lb.addEventListener("click",close); document.addEventListener("keydown",esc);
     });
+  });
+
+  // photo galleries: tap a tile, then swipe or use the arrows to go through all photos
+  document.querySelectorAll("[data-gallery]").forEach(function(g){
+    var tiles=[].slice.call(g.querySelectorAll(".mtile"));
+    tiles.forEach(function(t,ti){t.addEventListener("click",function(){open(ti,t);});});
+    function open(i,from){
+      var lb=document.createElement("div"); lb.className="glb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
+      var wrap=document.createElement("div"), img=document.createElement("img"), cap=document.createElement("p"); cap.className="gcap";
+      wrap.appendChild(img); wrap.appendChild(cap);
+      function btn(c,t,l){var b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.setAttribute("aria-label",l);return b;}
+      var x=btn("gx","\u00d7","Close"), pv=btn("gp","\u2039","Previous photo"), nx=btn("gn","\u203a","Next photo");
+      lb.appendChild(wrap); lb.appendChild(x); lb.appendChild(pv); lb.appendChild(nx);
+      function show(k){i=(k+tiles.length)%tiles.length; var t=tiles[i], s=t.querySelector("img");
+        img.src=t.dataset.full; img.alt=s.alt; cap.textContent=s.alt; var n=document.createElement("b"); n.textContent=(i+1)+" / "+tiles.length; cap.appendChild(n);}
+      function close(){lb.remove(); document.removeEventListener("keydown",key); (tiles[i]||from).focus();}
+      function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1);}
+      pv.addEventListener("click",function(e){e.stopPropagation();show(i-1);});
+      nx.addEventListener("click",function(e){e.stopPropagation();show(i+1);});
+      x.addEventListener("click",close);
+      lb.addEventListener("click",function(e){if(e.target===lb)close();});
+      var sx=null; lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});
+      lb.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);});
+      document.addEventListener("keydown",key); show(i); document.body.appendChild(lb); x.focus();
+    }
   });
 
   // background snowfall (skipped for people who prefer reduced motion)
