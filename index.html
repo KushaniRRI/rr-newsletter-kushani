@@ -98,6 +98,22 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .nomcard .v{font-size:13px;color:var(--blue);font-weight:700}
 
 .quiz{display:grid;gap:14px}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.habit{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.habit .hhead{display:flex;justify-content:space-between;align-items:center}
+.habit .hnum{font-family:var(--display);font-weight:800;font-size:28px;color:var(--gold);line-height:1}
+.habit .hic{width:40px;height:40px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.habit .hic svg{width:24px;height:24px}
+.habit h4{font-size:16px;line-height:1.25}
+.habit > p{font-size:14px;color:var(--muted);line-height:1.45}
+.habit details{border-top:1px dashed var(--line);padding-top:8px}
+.habit summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:14px;color:var(--blue);list-style:none;display:flex;align-items:center;gap:6px}
+.habit summary::-webkit-details-marker{display:none}
+.habit summary::after{content:"+";font-size:18px;line-height:1}
+.habit details[open] summary::after{content:"\2212"}
+.habit ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.habit .htip{margin-top:8px;font-size:13px;background:var(--cream);border-radius:8px;padding:8px 10px}
+
 .mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
 .mtile{border:0;padding:0;margin:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#e5eef7;cursor:zoom-in;position:relative}
 .mtile.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
@@ -724,6 +740,46 @@ textarea{width:100%;min-height:70px;resize:vertical}
     </div>
   </section>
 
+  <section class="pad block ask" id="habits">
+    <span class="label">Small habits, big difference <span class="tag">for office &amp; desk teams</span></span>
+    <h3>Four quick wins that make work easier for everyone</h3>
+    <p class="sub">They take a minute to set up, and they save the whole team a lot of guessing. Tap <b>Show me how</b> on any card.</p>
+    <div class="habits">
+      <article class="habit">
+        <div class="hhead"><span class="hnum">1</span><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg></span></div>
+        <h4>Keep your Teams calendar up to date</h4>
+        <p>When your work hours and time off are in your calendar, others can book meetings at times that actually work for you, with no back-and-forth.</p>
+        <details><summary>Show me how</summary><ol><li>In Outlook, open <b>Settings &rarr; Calendar</b> and set your <b>work hours</b>. Teams uses the same calendar.</li><li>Block time you're away, like vacation, appointments or a day off, and mark it <b>Out of office</b>.</li><li>Away for a day or more? Turn on <b>Automatic replies</b> so people know when you're back.</li></ol><p class="htip"><b>Tip:</b> Before booking a meeting, use the <b>Scheduling Assistant</b> to see when everyone is free.</p></details>
+      </article>
+      <article class="habit">
+        <div class="hhead"><span class="hnum">2</span><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-3.5 3.8-5.5 7-5.5"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M17.5 16v1.7l1.1.8"/></svg></span></div>
+        <h4>Set your RingCentral status</h4>
+        <p>A quick status tells everyone whether to call, message or wait. No more ringing an empty desk.</p>
+        <details><summary>Show me how</summary><ol><li>Open the RingCentral app and tap your <b>profile picture</b>.</li><li>Pick a status: <b>Available</b>, <b>Busy</b>, <b>Do not disturb</b> or <b>Away</b>.</li><li>Add a short note, like <i>"Lunch, back at 1"</i>, <i>"In a meeting"</i> or <i>"Out of office until Monday"</i>.</li></ol><p class="htip"><b>Tip:</b> Switch it back to <b>Available</b> when you return.</p></details>
+      </article>
+      <article class="habit">
+        <div class="hhead"><span class="hnum">3</span><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="15" height="11" rx="2"/><path d="M2 8l7.5 5L17 8"/><path d="M6 4h14a2 2 0 0 1 2 2v9"/></svg></span></div>
+        <h4>Check all your inboxes</h4>
+        <p>Many of us have more than one inbox: our own, plus a team or shared one. Important updates can sit unread in the one we forget.</p>
+        <details><summary>Show me how</summary><ol><li>In Outlook, find your <b>shared or team mailboxes</b> in the folder list on the left.</li><li>Right-click each inbox and choose <b>Add to Favourites</b>, so they all sit at the top.</li><li>Make it a habit: check every inbox <b>first thing</b>, <b>after lunch</b> and <b>before you leave</b>.</li></ol><p class="htip"><b>Tip:</b> Not sure which inboxes you have access to? Ask your manager or IT.</p></details>
+      </article>
+      <article class="habit">
+        <div class="hhead"><span class="hnum">4</span><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
+        <h4>Add your photo to Teams and RingCentral</h4>
+        <p>A friendly face makes it easier to put names to faces, especially with colleagues at other sites you mostly know by email or phone.</p>
+        <details><summary>Show me how</summary><ol><li><b>Teams:</b> click your initials or picture at the top right, then <b>Change picture</b> and upload your photo.</li><li><b>RingCentral:</b> tap your profile picture, then <b>Edit profile</b>, and add the same photo.</li><li>Pick a recent, clear photo of just you, facing the camera, in good light. Think work-friendly.</li></ol><p class="htip"><b>Tip:</b> No recent photo you're happy with? <b>We can help take one.</b> Just let the HR team know.</p></details>
+      </article>
+    </div>
+    <div class="card" data-key="habits">
+      <span class="label">Quick check</span>
+      <h3 style="font-size:19px">Which of these do you already do? Pick all that apply.</h3>
+      <div class="opts" data-q="habits" data-label="Small habits I already do" data-multi="1">
+        <button class="opt">📅 <b>Calendar up to date</b></button><button class="opt">🟢 <b>RingCentral status</b></button><button class="opt">📬 <b>Check all my inboxes</b></button><button class="opt">📸 <b>Profile photo added</b></button><button class="opt"><b>None</b> yet</button>
+      </div>
+      <div class="results" data-for="habits" hidden></div>
+    </div>
+  </section>
+
   <section class="pad block ask" id="get-involved">
     <span class="label">Get involved</span>
     <h3>Want to join a committee?</h3>
@@ -862,6 +918,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <div class="results" id="hr-diet"></div>
       <div class="results" id="hr-potluck"></div>
       <div class="results" id="hr-xmas"></div>
+      <div class="results" id="hr-habits"></div>
       <div class="results" id="hr-pets"></div>
       <div class="results" id="hr-rate"></div>
     </div>
@@ -904,7 +961,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var KEYS=["value","pulse","timesink","nominate","quiz","rsvp","potluck","xmas","safety","petperson","rate"];
+  var KEYS=["value","pulse","timesink","nominate","quiz","rsvp","potluck","xmas","safety","habits","petperson","rate"];  // 12 questions, max 10 tickets
   var PULSE=["Rough","Meh","OK","Good","Great"];
   var SITES=["United Blvd office","E Broadway warehouse","Calgary","Remote"];
   var me={};            // this viewer's answers, mirrored to votes/<id>
@@ -998,6 +1055,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(k==="pulse")return !!(me.pulse&&me.site);
     if(k==="nominate")return (me.nominated||0)>0;
     if(k==="quiz")return !!(me.quiz&&me.quiz.done===3);
+    if(Array.isArray(me[k]))return me[k].length>0;
     return !!me[k];
   }
   function tickets(){return Math.min(10,KEYS.filter(answered).length);}  // 11 questions, max 10 tickets
@@ -1075,8 +1133,9 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if(cap){var c=document.createElement("div");c.className="cap";c.textContent=cap;el.appendChild(c);}
     if(!total){var e=document.createElement("div");e.className="empty";e.textContent="No answers yet.";el.appendChild(e);}
     else keys.forEach(function(k){
-      var r=document.createElement("div");r.className="res"+(k===mine?" mine":"");
-      var s=document.createElement("span");s.textContent=k+(k===mine?" (you)":"");
+      var isMine=Array.isArray(mine)?mine.indexOf(k)>=0:k===mine;
+      var r=document.createElement("div");r.className="res"+(isMine?" mine":"");
+      var s=document.createElement("span");s.textContent=k+(isMine?" (you)":"");
       var tr=document.createElement("div");tr.className="tr";var fl=document.createElement("div");fl.className="fl";tr.appendChild(fl);
       var em=document.createElement("em");em.textContent=data[k];
       r.appendChild(s);r.appendChild(tr);r.appendChild(em);el.appendChild(r);
@@ -1269,6 +1328,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     bars($("hr-diet"),count("diet",options("diet")),null,"Event food needs");
     bars($("hr-potluck"),count("potluck",options("potluck")),null,"Holiday activities");
     bars($("hr-xmas"),count("xmas",options("xmas")),null,"Next activity vote");
+    bars($("hr-habits"),count("habits",options("habits")),null,"Small habits people already do");
     bars($("hr-pets"),count("petperson",options("petperson")),null,"Dog person or cat person");
     bars($("hr-rate"),count("rate",options("rate")),null,"Was this issue worth it");
 
